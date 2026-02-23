@@ -1,0 +1,21 @@
+[Unit]
+Description=Llama.cpp Server
+After=network.target
+
+[Service]
+Type=simple
+User=$USER
+ExecStart=/home/$USER/llama.cpp/build/bin/llama-server \
+    -m /home/$USER/agent/models/qwen2.5-coder-1.5b-instruct-q8_0.gguf \
+    --port 8080 \
+    --ctx-size 4096 \
+    --threads 3 \
+    --parallel 1 \
+    --mlock
+Restart=always
+RestartSec=5
+MemoryHigh=3G
+MemoryMax=3.5G
+
+[Install]
+WantedBy=multi-user.target
