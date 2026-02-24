@@ -6,12 +6,26 @@ import model
 import utils
 
 DISCORD_TOKEN = os.getenv("DISCORD_TOKEN")
+COMMAND_PREFIX = "!"
 
 lock = asyncio.Semaphore(1)
 
 intents = discord.Intents.default()
 intents.message_content = True
-bot = commands.Bot(command_prefix="!", intents=intents)
+bot = commands.Bot(command_prefix=COMMAND_PREFIX, intents=intents)
+
+@bot.event
+async def on_message(message: discord.Message):
+    if message.author == bot.user or bot.user not in message.mentions:
+        return
+    content = message.content.replace(bot.user.mention, "").strip()
+    if content.startswith(COMMAND_PREFIX):
+        ctx = await bot.get_context(message)
+        await bot.invoke(ctx)
+    else:
+        async with lock:
+            result = await model.invoke(message.content)
+        await message.reply(result.content)
 
 @bot.command()
 async def fix(ctx: commands.Context, repo: str, issue_id: str):
