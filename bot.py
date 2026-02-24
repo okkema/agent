@@ -20,8 +20,8 @@ async def on_message(message: discord.Message):
         return
     content = message.content.replace(bot.user.mention, "").strip()
     if content.startswith(COMMAND_PREFIX):
-        ctx = await bot.get_context(message)
-        await bot.invoke(ctx)
+        message.content = content
+        await bot.process_commands(message)
     else:
         async with lock:
             result = await model.invoke(message.content)
