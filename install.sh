@@ -25,8 +25,6 @@ direnv allow
 # Create Python virtual environment and install dependencies
 python -m venv .venv
 source .venv/bin/activate
-pip install aider-install
-aider-install
 pip install -r requirements.txt
 
 # Install llama.cpp

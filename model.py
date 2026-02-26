@@ -1,4 +1,3 @@
-import asyncio
 from langchain_openai import ChatOpenAI
 
 model = ChatOpenAI(
@@ -7,4 +6,5 @@ model = ChatOpenAI(
 )
 
 async def invoke(msg: str):
-    return await asyncio.to_thread(model.invoke, [("human", msg)])
+    result = await model.ainvoke(("human", msg))
+    return result.content

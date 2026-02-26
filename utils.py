@@ -18,7 +18,7 @@ async def stream(cmd: list, cwd: str | None = None):
         line = await process.stdout.readline() # type: ignore
         if not line:
             break
-        yield line.decode("utf-8", errors="replace")
+        yield line.decode()
     error = await process.stderr.read() # type: ignore
     if error:
         yield error
