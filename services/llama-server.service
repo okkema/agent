@@ -6,10 +6,10 @@ After=network.target
 Type=simple
 User=$USER
 ExecStart=/home/$USER/llama.cpp/build/bin/llama-server \
-    -m /home/$USER/agent/models/qwen2.5-coder-1.5b-instruct-q8_0.gguf \
+    -m /home/$USER/agent/models/qwen2.5-coder-3b-instruct-q4_k_m.gguf \
     --port 8080 \
     --ctx-size 4096 \
-    --threads 3 \
+    --threads 4 \
     --parallel 1 \
     --mlock
 Restart=always

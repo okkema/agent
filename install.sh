@@ -37,4 +37,4 @@ cmake .. -DLLAMA_SERVER=ON
 cmake --build . --config Release -j$(nproc)
 
 # Dowload model
-hf download Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF qwen2.5-coder-1.5b-instruct-q8_0.gguf --local-dir ./models  
+hf download Qwen/Qwen2.5-Coder-3B-Instruct-GGUF qwen2.5-coder-3b-instruct-q4_k_m.gguf --local-dir ./models  
