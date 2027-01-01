@@ -4,7 +4,7 @@ locals {
 
 module "team" {
   source  = "app.terraform.io/okkema/team/github"
-  version = "~> 0.2"
+  version = "~> 1.0"
 
   name         = var.github_repository
   repositories = {}
