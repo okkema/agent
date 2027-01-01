@@ -29,16 +29,17 @@ Provider credentials are stored in the HCP Terraform workspace, not in GitHub Ac
 
 ## Granting repository access
 
-The `app.terraform.io/okkema/team/github` module defaults to `repositories = {}`, so the team has no repository access. To opt a repository in, add it to `repositories` in `terraform/main.tf`:
+The `app.terraform.io/okkema/team/github` module grants the team `push` (write) access to `okkema/agent`. To grant access to additional repositories, add them to `repositories` in `terraform/main.tf`:
 
 ```hcl
 module "team" {
   source  = "app.terraform.io/okkema/team/github"
   version = "~> 1.0"
 
-  name         = var.github_repository
+  name = var.github_repository
   repositories = {
-    example = "pull"
+    (var.github_repository) = "push"
+    example                 = "pull"
   }
 }
 ```

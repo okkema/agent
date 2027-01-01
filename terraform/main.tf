@@ -6,8 +6,10 @@ module "team" {
   source  = "app.terraform.io/okkema/team/github"
   version = "~> 1.0"
 
-  name         = var.github_repository
-  repositories = {}
+  name = var.github_repository
+  repositories = {
+    (var.github_repository) = "push"
+  }
 }
 
 module "zone" {
