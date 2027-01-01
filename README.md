@@ -18,14 +18,14 @@ Runs in HCP Terraform as a VCS-driven workspace; no Terraform API token is store
 | --- | --- | --- |
 | `github_repository` | Terraform variable | `agent` |
 | `cloudflare_account_id` | Terraform variable | Cloudflare account ID |
-| `cloudflare_zone_id` | Terraform variable | Cloudflare zone ID |
+| `cloudflare_zone_id` | Terraform variable | Cloudflare zone ID (`okkema.org`: `0cd81f297dc47ff57bb93dbf83889a4d`) |
 | `auth0_role` | Terraform variable | Auth0 role name for the protected application |
 | `GITHUB_OWNER` | Environment variable | `okkema` |
 | `GITHUB_TOKEN` | Sensitive environment variable | Token with permission to manage organization teams and team repository access |
 | `CLOUDFLARE_API_TOKEN` | Sensitive environment variable | Cloudflare API token |
 | `AUTH0_DOMAIN`, `AUTH0_CLIENT_ID`, `AUTH0_CLIENT_SECRET` | Environment / sensitive environment variables | Auth0 provider credentials |
 
-Provider credentials are stored in the HCP Terraform workspace, not in GitHub Actions secrets. The tunnel routes `agent.<zone>` to `http://localhost:18789` (OpenChamber).
+Provider credentials are stored in the HCP Terraform workspace, not in GitHub Actions secrets. The `app.terraform.io/okkema/zone/cloudflare` module uses a `cloudflare_zone` data source on `cloudflare_zone_id` to get the domain name; the tunnel routes `agent.<zone>` to `http://localhost:18789` (OpenChamber).
 
 ## Granting repository access
 
