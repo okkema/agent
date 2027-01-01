@@ -35,6 +35,14 @@ module "application" {
   role       = local.auth0_role
 }
 
+module "sentry" {
+  source  = "app.terraform.io/okkema/project/sentry"
+  version = "~> 0.7"
+
+  github_repository = var.github_repository
+  platform          = "other"
+}
+
 module "tunnel" {
   source  = "app.terraform.io/okkema/tunnel/cloudflare"
   version = "~> 0.1"
