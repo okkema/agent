@@ -1,3 +1,7 @@
+locals {
+  auth0_role = "Agent Admin"
+}
+
 module "team" {
   source  = "app.terraform.io/okkema/team/github"
   version = "~> 0.2"
@@ -17,7 +21,7 @@ module "role" {
   source  = "app.terraform.io/okkema/role/auth0"
   version = "~> 0.2"
 
-  name = var.auth0_role
+  name = local.auth0_role
 }
 
 module "application" {
@@ -28,7 +32,7 @@ module "application" {
   account_id = var.cloudflare_account_id
   zone_id    = var.cloudflare_zone_id
   name       = var.github_repository
-  role       = var.auth0_role
+  role       = local.auth0_role
 }
 
 module "tunnel" {
