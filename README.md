@@ -1,6 +1,6 @@
 # agent
 
-Terraform configuration for the `agent` GitHub team.
+Terraform configuration for the `agent` GitHub team, Cloudflare Access application, Cloudflare Tunnel, and Auth0 role.
 
 Runs in HCP Terraform as a VCS-driven workspace; no Terraform API token is stored in GitHub.
 
@@ -17,10 +17,14 @@ Runs in HCP Terraform as a VCS-driven workspace; no Terraform API token is store
 | Name | Category | Value |
 | --- | --- | --- |
 | `github_repository` | Terraform variable | `agent` |
+| `cloudflare_account_id` | Terraform variable | Cloudflare account ID |
+| `cloudflare_zone_id` | Terraform variable | Cloudflare zone ID |
 | `GITHUB_OWNER` | Environment variable | `okkema` |
 | `GITHUB_TOKEN` | Sensitive environment variable | Token with permission to manage organization teams and team repository access |
+| `CLOUDFLARE_API_TOKEN` | Sensitive environment variable | Cloudflare API token |
+| `AUTH0_DOMAIN`, `AUTH0_CLIENT_ID`, `AUTH0_CLIENT_SECRET` | Environment / sensitive environment variables | Auth0 provider credentials |
 
-`GITHUB_TOKEN` is used by the `integrations/github` provider inside HCP Terraform. Keep it in the HCP Terraform workspace, not in GitHub Actions secrets.
+Provider credentials are stored in the HCP Terraform workspace, not in GitHub Actions secrets. The tunnel routes to `http://localhost:18789` (OpenChamber). The Auth0 role is named `Agent Admin` in `terraform/main.tf`.
 
 ## Granting repository access
 
