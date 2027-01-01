@@ -1,6 +1,6 @@
 # agent
 
-Terraform configuration for the `agent` GitHub team, Cloudflare Access application, Cloudflare Tunnel, and Auth0 role.
+Terraform configuration for the `agent` GitHub team, Cloudflare Access application, Cloudflare Tunnel, Auth0 role, and Sentry project.
 
 Runs in HCP Terraform as a VCS-driven workspace; no Terraform API token is stored in GitHub.
 
@@ -23,8 +23,9 @@ Runs in HCP Terraform as a VCS-driven workspace; no Terraform API token is store
 | `GITHUB_TOKEN` | Sensitive environment variable | Token with permission to manage organization teams and team repository access |
 | `CLOUDFLARE_API_TOKEN` | Sensitive environment variable | Cloudflare API token |
 | `AUTH0_DOMAIN`, `AUTH0_CLIENT_ID`, `AUTH0_CLIENT_SECRET` | Environment / sensitive environment variables | Auth0 provider credentials |
+| `SENTRY_AUTH_TOKEN` | Sensitive environment variable | Sentry auth token for the `jianyuan/sentry` provider |
 
-Provider credentials are stored in the HCP Terraform workspace, not in GitHub Actions secrets. The tunnel routes to `http://localhost:18789` (OpenChamber). The Auth0 role is named `Agent Admin` in `terraform/main.tf`.
+Provider credentials are stored in the HCP Terraform workspace, not in GitHub Actions secrets. The tunnel routes to `http://localhost:18789` (OpenChamber). The Auth0 role is named `Agent Admin` in `terraform/main.tf`. The Sentry project is named `agent` in the `okkema` organization, and its DSN is available as `module.sentry.dsn`.
 
 ## Granting repository access
 
