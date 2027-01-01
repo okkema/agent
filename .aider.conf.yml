@@ -1,9 +1,0 @@
-model: openai/local-model
-openai-api-base: http://localhost:8080/v1
-openai-api-key: unused
-model-metadata-file: .aider.model.metadata.json
-# Important: Ensure Aider doesn't try to use a 128k context by default
-max-chat-history-tokens: "2048"
-# Prevents Aider from overwhelming local context
-map-tokens: "512"
-map-refresh: manual
